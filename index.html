@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SPACE CALENDAR — Solar System Time</title>
+  <title>SPACE CALENDAR - Solar System Time</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -30,8 +30,8 @@
   </aside>
 
   <!-- Object bar -->
-  <aside class="object-bar">
-    <div class="object-bar-title">OBJECTS</div>
+  <details class="object-bar">
+    <summary class="object-bar-title">OBJECTS</summary>
     <div class="object-bar-list">
       <button class="object-chip" type="button" data-target="sun">Sun</button>
       <button class="object-chip" type="button" data-target="mercury">Mercury</button>
@@ -43,7 +43,7 @@
       <button class="object-chip" type="button" data-target="uranus">Uranus</button>
       <button class="object-chip" type="button" data-target="neptune">Neptune</button>
     </div>
-  </aside>
+  </details>
 
   <!-- Scrollable stage -->
   <main id="space-stage">
@@ -51,9 +51,14 @@
 
     <!-- Sun -->
     <div class="sun" id="sun" data-name="Sun"
-      data-day="About 25 Earth days"
-      data-year="4.6 billion years"
-      data-fact="The Sun contains 99.8% of the solar system's mass."
+      data-type="STAR"
+      data-day="~25 Earth days"
+      data-year="~4.6 billion years"
+      data-rotation-label="ROTATION AT EQUATOR"
+      data-orbit-label="AGE"
+      data-now-label="SURFACE"
+      data-current="No solid surface"
+      data-fact="The Sun is a star powered by nuclear fusion and holds 99.8% of the solar system's mass."
       data-color="#ffb347">
       <div class="sun-corona"></div>
       <div class="sun-surface"></div>
@@ -65,7 +70,7 @@
     <!-- Mercury -->
     <div class="orbit" id="orbit-mercury" style="--r:110px; --duration:2.4s;">
       <div class="planet-wrap">
-        <div class="planet" id="mercury" data-name="Mercury"
+        <div class="planet" id="mercury" data-name="Mercury" data-type="TERRESTRIAL PLANET"
           data-day="58.6 Earth days"
           data-year="88 Earth days"
           data-fact="A year on Mercury is shorter than its day."
@@ -78,10 +83,10 @@
     <!-- Venus -->
     <div class="orbit" id="orbit-venus" style="--r:160px; --duration:6.2s;">
       <div class="planet-wrap">
-        <div class="planet" id="venus" data-name="Venus"
+        <div class="planet" id="venus" data-name="Venus" data-type="TERRESTRIAL PLANET"
           data-day="243 Earth days"
           data-year="225 Earth days"
-          data-fact="Venus rotates backwards — the sun rises in the west."
+          data-fact="Venus rotates backwards, so the Sun rises in the west."
           data-color="#e8c97e"
           style="--size:15px; --color:#e8c97e; --glow:#c8a040;">
         </div>
@@ -91,7 +96,7 @@
     <!-- Earth -->
     <div class="orbit" id="orbit-earth" style="--r:220px; --duration:10s;">
       <div class="planet-wrap">
-        <div class="planet earth-planet" id="earth-planet" data-name="Earth"
+        <div class="planet earth-planet" id="earth-planet" data-name="Earth" data-type="TERRESTRIAL PLANET"
           data-day="24 hours"
           data-year="365.25 days"
           data-fact="Home. The only world we know harbours life."
@@ -107,10 +112,10 @@
     <!-- Mars -->
     <div class="orbit" id="orbit-mars" style="--r:285px; --duration:18.8s;">
       <div class="planet-wrap">
-        <div class="planet" id="mars" data-name="Mars"
+        <div class="planet" id="mars" data-name="Mars" data-type="TERRESTRIAL PLANET"
           data-day="24 hrs 37 min"
           data-year="687 Earth days"
-          data-fact="Mars has the tallest volcano in the solar system — Olympus Mons."
+          data-fact="Mars is home to Olympus Mons, the tallest volcano in the solar system."
           data-color="#c1440e"
           style="--size:13px; --color:#c1440e; --glow:#8b2200;">
         </div>
@@ -120,7 +125,7 @@
     <!-- Jupiter -->
     <div class="orbit" id="orbit-jupiter" style="--r:370px; --duration:118s;">
       <div class="planet-wrap">
-        <div class="planet" id="jupiter" data-name="Jupiter"
+        <div class="planet" id="jupiter" data-name="Jupiter" data-type="GAS GIANT"
           data-day="9 hrs 56 min"
           data-year="11.86 Earth years"
           data-fact="Jupiter's Great Red Spot storm has raged for over 350 years."
@@ -134,7 +139,7 @@
     <div class="orbit" id="orbit-saturn" style="--r:460px; --duration:294s;">
       <div class="planet-wrap">
         <div class="saturn-group">
-          <div class="planet saturn-planet" id="saturn" data-name="Saturn"
+          <div class="planet saturn-planet" id="saturn" data-name="Saturn" data-type="GAS GIANT"
             data-day="10 hrs 42 min"
             data-year="29.5 Earth years"
             data-fact="Saturn's rings are made of ice and rock, up to 1 km thick."
@@ -149,10 +154,10 @@
     <!-- Uranus -->
     <div class="orbit" id="orbit-uranus" style="--r:535px; --duration:840s;">
       <div class="planet-wrap">
-        <div class="planet" id="uranus" data-name="Uranus"
+        <div class="planet" id="uranus" data-name="Uranus" data-type="ICE GIANT"
           data-day="17 hrs 14 min"
           data-year="84 Earth years"
-          data-fact="Uranus rotates on its side — its poles face the Sun."
+          data-fact="Uranus rotates on its side, so its poles face the Sun."
           data-color="#7de8e8"
           style="--size:22px; --color:#7de8e8; --glow:#30b0b0;">
         </div>
@@ -162,10 +167,10 @@
     <!-- Neptune -->
     <div class="orbit" id="orbit-neptune" style="--r:600px; --duration:1650s;">
       <div class="planet-wrap">
-        <div class="planet" id="neptune" data-name="Neptune"
+        <div class="planet" id="neptune" data-name="Neptune" data-type="ICE GIANT"
           data-day="16 hrs 6 min"
           data-year="165 Earth years"
-          data-fact="Winds on Neptune reach 2,100 km/h — the fastest in the solar system."
+          data-fact="Winds on Neptune reach 2,100 km/h, the fastest in the solar system."
           data-color="#3f54ba"
           style="--size:20px; --color:#3f54ba; --glow:#1a2a80;">
         </div>
@@ -179,20 +184,25 @@
   <div id="tooltip" class="tooltip hidden">
     <div class="tooltip-header">
       <span class="tooltip-dot"></span>
-      <span class="tooltip-name"></span>
+      <div class="tooltip-heading">
+        <span class="tooltip-name"></span>
+        <span class="tooltip-type"></span>
+      </div>
     </div>
     <div class="tooltip-divider"></div>
-    <div class="tooltip-row">
-      <span class="tooltip-label">DAY LENGTH</span>
-      <span class="tooltip-day"></span>
-    </div>
-    <div class="tooltip-row">
-      <span class="tooltip-label">YEAR LENGTH</span>
-      <span class="tooltip-year"></span>
-    </div>
-    <div class="tooltip-row">
-      <span class="tooltip-label">EARTH TIME NOW</span>
-      <span class="tooltip-earth-now"></span>
+    <div class="tooltip-stats">
+      <div class="tooltip-row">
+        <span class="tooltip-label tooltip-rotation-label">ROTATION PERIOD</span>
+        <span class="tooltip-day"></span>
+      </div>
+      <div class="tooltip-row">
+        <span class="tooltip-label tooltip-orbit-label">ORBITAL PERIOD</span>
+        <span class="tooltip-year"></span>
+      </div>
+      <div class="tooltip-row">
+        <span class="tooltip-label tooltip-now-label">MODELLED LOCAL TIME</span>
+        <span class="tooltip-earth-now"></span>
+      </div>
     </div>
     <div class="tooltip-fact"></div>
   </div>
