@@ -137,7 +137,7 @@ const PLANET_TIME = {
 
 function getLocalTime(planetId) {
   const data = PLANET_TIME[planetId];
-  if (!data) return '—';
+  if (!data) return 'N/A';
   const now = new Date();
   const earthHours = now.getHours() + now.getMinutes() / 60 + now.getSeconds() / 3600;
   // Scale Earth hours into local planet hours
@@ -152,10 +152,14 @@ function getLocalTime(planetId) {
 const tooltip = document.getElementById('tooltip');
 const ttDot  = tooltip.querySelector('.tooltip-dot');
 const ttName = tooltip.querySelector('.tooltip-name');
+const ttType = tooltip.querySelector('.tooltip-type');
 const ttDay  = tooltip.querySelector('.tooltip-day');
 const ttYear = tooltip.querySelector('.tooltip-year');
 const ttNow  = tooltip.querySelector('.tooltip-earth-now');
 const ttFact = tooltip.querySelector('.tooltip-fact');
+const ttRotationLabel = tooltip.querySelector('.tooltip-rotation-label');
+const ttOrbitLabel = tooltip.querySelector('.tooltip-orbit-label');
+const ttNowLabel = tooltip.querySelector('.tooltip-now-label');
 const solarSystem = document.getElementById('solar-system');
 const uiToggle = document.getElementById('ui-toggle');
 const planetTargets = Array.from(document.querySelectorAll('.planet'));
@@ -175,20 +179,31 @@ function showTooltip(planet, e) {
   const year  = planet.dataset.year;
   const fact  = planet.dataset.fact;
   const color = planet.dataset.color;
+  const accentRgb = color.match(/[0-9a-f]{2}/gi)
+    .map(channel => parseInt(channel, 16))
+    .join(', ');
 
+  tooltip.style.setProperty('--object-accent-rgb', accentRgb);
   ttDot.style.background = color;
   ttDot.style.boxShadow = `0 0 8px ${color}`;
   ttName.textContent = name.toUpperCase();
+  ttType.textContent = planet.dataset.type || 'SOLAR SYSTEM OBJECT';
   ttDay.textContent  = day;
   ttYear.textContent = year;
   ttFact.textContent = fact;
+  ttRotationLabel.textContent = planet.dataset.rotationLabel || 'ROTATION PERIOD';
+  ttOrbitLabel.textContent = planet.dataset.orbitLabel || 'ORBITAL PERIOD';
+  ttNowLabel.textContent = planet.dataset.nowLabel || 'MODELLED LOCAL TIME';
 
   activePlanetId = planet.id;
-  ttNow.textContent = getLocalTime(activePlanetId);
+  ttNow.textContent = planet.dataset.current || getLocalTime(activePlanetId);
 
   clearInterval(tooltipInterval);
   tooltipInterval = setInterval(() => {
-    if (activePlanetId) ttNow.textContent = getLocalTime(activePlanetId);
+    const activeObject = document.getElementById(activePlanetId);
+    if (activeObject && !activeObject.dataset.current) {
+      ttNow.textContent = getLocalTime(activePlanetId);
+    }
   }, 1000);
 
   tooltip.classList.remove('hidden');
@@ -263,22 +278,18 @@ function focusObject(targetId) {
 }
 
 function moveTooltip(e) {
-  const pad = 18;
-  const tw = tooltip.offsetWidth + pad * 2;
-  const th = tooltip.offsetHeight + pad * 2;
-  const sideSafe = Math.max(84, Math.min(220, Math.round(window.innerWidth * 0.16)));
-  const topSafe = 82;
-  const bottomSafe = 28;
+  const pad = 14;
+  const margin = 12;
+  const tw = tooltip.offsetWidth;
+  const th = tooltip.offsetHeight;
   let x = e.clientX + pad;
   let y = e.clientY - th / 2;
-  const minX = sideSafe;
-  const maxX = Math.max(minX, window.innerWidth - sideSafe - tw);
-  const minY = topSafe;
-  const maxY = Math.max(minY, window.innerHeight - bottomSafe - th);
+  const maxX = Math.max(margin, window.innerWidth - tw - margin);
+  const maxY = Math.max(margin, window.innerHeight - th - margin);
 
-  if (x > maxX) x = e.clientX - tw - pad;
-  x = Math.min(Math.max(x, minX), maxX);
-  y = Math.min(Math.max(y, minY), maxY);
+  if (x + tw > window.innerWidth - margin) x = e.clientX - tw - pad;
+  x = Math.min(Math.max(x, margin), maxX);
+  y = Math.min(Math.max(y, margin), maxY);
 
   tooltip.style.left = x + 'px';
   tooltip.style.top  = y + 'px';
@@ -430,6 +441,17 @@ function centerOrbits() {
   sun.style.top  = (cy - 40) + 'px';
 }
 
+function centerStageOnSun() {
+  const stage = document.getElementById('space-stage');
+  const sun = document.getElementById('sun');
+  if (!stage || !sun) return;
+
+  const stageRect = stage.getBoundingClientRect();
+  const sunRect = sun.getBoundingClientRect();
+  stage.scrollLeft += sunRect.left + sunRect.width / 2 - (stageRect.left + stage.clientWidth / 2);
+  stage.scrollTop += sunRect.top + sunRect.height / 2 - (stageRect.top + stage.clientHeight / 2);
+}
+
 // ─── INIT ─────────────────────────────────────────
 window.addEventListener('resize', () => {
   resizeCanvas();
@@ -441,6 +463,7 @@ resizeCanvas();
 initStars();
 animateStars();
 centerOrbits();
+centerStageOnSun();
 
 // Randomise starting orbit angle for each planet so they don't all start at top
 document.querySelectorAll('.orbit').forEach(orbit => {
