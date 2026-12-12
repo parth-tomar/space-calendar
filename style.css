@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap');
 
 :root {
   --gold: #ffb347;
@@ -16,7 +16,7 @@ html, body {
   overflow: hidden;
   background: var(--deep);
   color: var(--text);
-  font-family: 'Share Tech Mono', monospace;
+  font-family: 'Poppins', sans-serif;
   cursor: crosshair;
 }
 
@@ -39,7 +39,7 @@ html, body {
   color: var(--gold);
   border-radius: 999px;
   padding: 9px 12px;
-  font-family: 'Orbitron', sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-size: 9px;
   letter-spacing: 2.4px;
   cursor: pointer;
@@ -92,7 +92,7 @@ header {
   font-size: 9px;
   letter-spacing: 3px;
   color: var(--dim);
-  font-family: 'Orbitron', sans-serif;
+  font-family: 'Poppins', sans-serif;
 }
 
 .earth-panel {
@@ -100,29 +100,36 @@ header {
   top: 92px;
   left: 22px;
   z-index: 120;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  width: clamp(150px, 15vw, 178px);
-  padding: 12px 14px;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  gap: 4px 8px;
+  width: clamp(240px, 24vw, 290px);
+  padding: 8px 10px;
   background: linear-gradient(180deg, rgba(4,8,16,0.72), rgba(2,4,8,0.18));
   border: 1px solid rgba(255,179,71,0.12);
   border-radius: 10px;
   backdrop-filter: blur(10px);
 }
 
-.earth-date {
-  font-size: 12px;
-  color: var(--gold);
+.earth-panel .label {
+  font-size: 8px;
   letter-spacing: 1.5px;
 }
 
-.earth-time {
-  font-size: 20px;
+.earth-date {
+  font-size: 10px;
   color: var(--gold);
-  font-family: 'Orbitron', sans-serif;
+  letter-spacing: 0.7px;
+  white-space: nowrap;
+}
+
+.earth-time {
+  font-size: 16px;
+  color: var(--gold);
+  font-family: 'Poppins', sans-serif;
   font-weight: 700;
-  letter-spacing: 2px;
+  letter-spacing: 1.2px;
 }
 
 .header-center {
@@ -148,16 +155,50 @@ header {
 }
 
 .object-bar-title {
-  font-family: 'Orbitron', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  cursor: pointer;
+  list-style: none;
+  font-family: 'Poppins', sans-serif;
   font-size: 10px;
   letter-spacing: 4px;
   color: rgba(255,179,71,0.8);
+}
+
+.object-bar-title::-webkit-details-marker {
+  display: none;
+}
+
+.object-bar-title::after {
+  width: 7px;
+  height: 7px;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  content: '';
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform 0.2s ease;
+}
+
+.object-bar[open] .object-bar-title::after {
+  transform: rotate(225deg) translate(-2px, -1px);
+}
+
+.object-bar-title:hover {
+  color: #fff;
+}
+
+.object-bar-title:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: 4px;
 }
 
 .object-bar-list {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  min-height: 0;
   overflow-y: auto;
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -176,7 +217,7 @@ header {
   color: var(--text);
   border-radius: 999px;
   padding: 8px 10px;
-  font-family: 'Orbitron', sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-size: 8px;
   letter-spacing: 1.6px;
   text-align: left;
@@ -210,7 +251,7 @@ header {
 }
 
 .header-center h1 {
-  font-family: 'Orbitron', sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-weight: 900;
   font-size: 28px;
   letter-spacing: 8px;
@@ -230,7 +271,7 @@ header {
   letter-spacing: 4px;
   color: var(--dim);
   margin-top: 6px;
-  font-family: 'Orbitron', sans-serif;
+  font-family: 'Poppins', sans-serif;
 }
 
 /* ─── SOLAR SYSTEM ───────────────────────────── */
@@ -454,16 +495,16 @@ header {
 .tooltip {
   position: fixed;
   z-index: 200;
-  background: rgba(2, 6, 14, 0.92);
-  border: 1px solid rgba(255, 179, 71, 0.35);
-  border-radius: 4px;
-  padding: 10px 12px;
-  min-width: 190px;
-  max-width: 210px;
+  width: min(280px, calc(100vw - 24px));
+  max-width: 280px;
+  background: linear-gradient(145deg, rgba(var(--object-accent-rgb, 255, 179, 71), 0.2), rgba(2, 6, 14, 0.97) 76%);
+  border: 1px solid rgba(var(--object-accent-rgb, 255, 179, 71), 0.5);
+  border-radius: 12px;
+  padding: 14px;
   pointer-events: none;
   backdrop-filter: blur(12px);
   box-shadow:
-    0 0 30px rgba(255,120,0,0.15),
+    0 0 30px rgba(var(--object-accent-rgb, 255, 179, 71), 0.16),
     0 4px 40px rgba(0,0,0,0.7);
   transition: opacity 0.15s;
 }
@@ -473,8 +514,8 @@ header {
 .tooltip-header {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 10px;
+  gap: 10px;
+  margin-bottom: 12px;
 }
 
 .tooltip-dot {
@@ -486,61 +527,91 @@ header {
 }
 
 .tooltip-name {
-  font-family: 'Orbitron', sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-weight: 700;
-  font-size: 11px;
-  letter-spacing: 1.8px;
+  font-size: 14px;
+  letter-spacing: 0.8px;
+  line-height: 1.2;
   color: #fff;
   word-break: break-word;
+}
+
+.tooltip-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.tooltip-type {
+  color: var(--dim);
+  font-size: 8px;
+  letter-spacing: 1.3px;
+  line-height: 1.3;
 }
 
 .tooltip-divider {
   height: 1px;
   background: linear-gradient(to right, rgba(255,179,71,0.5), transparent);
-  margin-bottom: 10px;
+  margin-bottom: 12px;
+}
+
+.tooltip-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
 }
 
 .tooltip-row {
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
   align-items: flex-start;
-  margin-bottom: 6px;
-  gap: 16px;
+  gap: 5px;
+  min-width: 0;
+  padding: 9px 10px;
+  background: rgba(var(--object-accent-rgb, 255, 179, 71), 0.045);
+  border: 1px solid rgba(var(--object-accent-rgb, 255, 179, 71), 0.14);
+  border-radius: 8px;
+}
+
+.tooltip-row:last-child {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 .tooltip-label {
-  font-size: 6px;
-  letter-spacing: 1.7px;
+  font-size: 7px;
+  letter-spacing: 0.9px;
   color: var(--dim);
-  font-family: 'Orbitron', sans-serif;
-  white-space: nowrap;
+  font-family: 'Poppins', sans-serif;
+  line-height: 1.4;
 }
 
 .tooltip-row span:last-child {
-  flex: 0 0 80px;
-  font-size: 9px;
+  min-width: 0;
+  font-size: 11px;
   color: var(--gold);
-  text-align: right;
-  line-height: 1.15;
-  word-break: break-word;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
 }
 
 .tooltip-earth-now {
-  font-family: 'Orbitron', sans-serif !important;
-  font-weight: 700 !important;
+  font-family: 'Poppins', sans-serif !important;
+  font-weight: 600 !important;
   color: #88ccff !important;
-  font-size: 10px !important;
-  line-height: 1.15;
+  text-align: right;
 }
 
 .tooltip-fact {
-  margin-top: 8px;
-  font-size: 8px;
-  color: rgba(232,213,176,0.6);
-  line-height: 1.6;
+  margin-top: 12px;
+  font-size: 9px;
+  color: rgba(232,213,176,0.78);
+  line-height: 1.5;
   border-top: 1px solid rgba(255,255,255,0.06);
-  padding-top: 8px;
-  font-style: italic;
+  padding-top: 10px;
 }
 
 /* ─── LEGEND ─────────────────────────────────── */
@@ -554,7 +625,7 @@ header {
 }
 
 .legend-title {
-  font-family: 'Orbitron', sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-size: 8px;
   letter-spacing: 4px;
   color: rgba(122,106,80,0.6);
@@ -602,23 +673,82 @@ header {
     padding-top: 12px;
   }
 
-  .earth-panel,
-  .object-bar {
-    position: fixed;
-    left: 12px;
+  .ui-toggle {
+    top: 12px;
+    left: auto;
     right: 12px;
-    width: auto;
+    padding: 7px 9px;
+    font-size: 8px;
+    letter-spacing: 1.6px;
   }
 
   .earth-panel {
-    top: 80px;
+    top: 12px;
+    right: auto;
     bottom: auto;
+    left: 12px;
+    width: auto;
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    backdrop-filter: none;
+  }
+
+  .earth-panel .label,
+  .earth-date {
+    display: none;
+  }
+
+  .earth-time {
+    font-size: 11px;
+    letter-spacing: 0.8px;
+    line-height: 1.2;
   }
 
   .object-bar {
     top: auto;
-    bottom: 80px;
-    max-height: 24vh;
+    right: 12px;
+    bottom: 12px;
+    left: auto;
+    width: 136px;
+    max-height: 40vh;
+    gap: 5px;
+    padding: 7px;
+  }
+
+  .object-bar-title {
+    position: relative;
+    justify-content: center;
+    padding-right: 10px;
+    font-size: 8px;
+    letter-spacing: 1.8px;
+    text-align: center;
+  }
+
+  .object-bar-title::after {
+    position: absolute;
+    right: 0;
+    width: 6px;
+    height: 6px;
+  }
+
+  .object-bar-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+    padding-right: 0;
+  }
+
+  .object-chip {
+    padding: 6px 4px;
+    font-size: 7px;
+    letter-spacing: 0.6px;
+    text-align: center;
+  }
+
+  .legend {
+    display: none;
   }
 
   #space-stage {
